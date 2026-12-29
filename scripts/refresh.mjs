@@ -120,7 +120,7 @@ async function publicCalendar() {
 }
 const [repos, user] = await Promise.all([repositories(), get("/users/" + encodeURIComponent(username))]);
 await mkdir("assets", { recursive: true });
-await writeFile("assets/header.svg", header());
+await writeFile("assets/carbon-banner.svg", header());
 await writeFile("assets/stats.svg", stats(repos, user.followers));
 let days;
 try { days = await graph(); } catch (error) {

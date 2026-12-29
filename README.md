@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./assets/header.svg" width="100%" alt="auditore / lombalo — AI systems, Python, Linux and performance engineering" />
+  <img src="./assets/carbon-banner.svg" width="100%" alt="auditore / lombalo — AI systems and performance engineering, 911 GTS-inspired carbon banner" />
   <p>
     <a href="https://huggingface.co/lombalo"><img src="https://img.shields.io/badge/Hugging%20Face-lombalo-7D65BF?style=flat-square&logo=huggingface&logoColor=white" alt="Hugging Face" /></a>
     <a href="https://t.me/syntaxroot"><img src="https://img.shields.io/badge/Telegram-SyntaxRoot-527CD6?style=flat-square&logo=telegram&logoColor=white" alt="SyntaxRoot" /></a>
