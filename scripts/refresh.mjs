@@ -221,7 +221,7 @@ return {mode:"RECENT PUBLIC REPOSITORY PUSHES",rows:fallback};
 function signal(events,repos,user){
 const {mode,rows}=signalRows(events,repos,user);
 let body=`<rect width="840" height="39" fill="#090D1D" opacity=".9"/><circle cx="21" cy="19.5" r="4" fill="#f34861"/><circle cx="35" cy="19.5" r="4" fill="#d9b786"/><circle cx="49" cy="19.5" r="4" fill="#22bf87"/><path d="M0 39H840" stroke="#47517C"/>`;
-body+=ftext(66,24,"neural-forge / signal stream",13,palette.lilac,700,"start",true)+ftext(817,24,"PUBLIC ACTIVITY / UTC",10,palette.muted,550,"end",true);
+body+=ftext(66,24,"neural-city / signal stream",13,palette.lilac,700,"start",true)+ftext(817,24,"PUBLIC ACTIVITY / UTC",10,palette.muted,550,"end",true);
 body+=ftext(24,58,mode,10,palette.cyan,650,"start",true)+ftext(817,58,"AUTO-REFRESHED",10,palette.muted,550,"end",true);
 body+=`<path d="M31 78V199" stroke="#6179AC" stroke-width="1.5" stroke-dasharray="2 5"/>`;
 rows.forEach((r,i)=>{
