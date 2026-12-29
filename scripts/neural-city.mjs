@@ -86,7 +86,7 @@ export function renderHero(imageBase64){
   const b=`<image xlink:href="data:image/jpeg;base64,${imageBase64}" x="0" y="0" width="840" height="280" preserveAspectRatio="xMidYMid slice"/><rect width="464" height="280" fill="url(#heroShade)"/><path d="M28 34H106L115 25H171" fill="none" stroke="#85bbff" stroke-width=".7" opacity=".8"/><circle cx="28" cy="34" r="2" fill="#8dbdff"/>`+
   t(34,66,'@lombalo',14,'#adc7ff',650,'start',true)+t(32,132,'AUDITORE',54,'#f3edff',850)+t(35,163,'Local AI. Open systems.',20,'#c6b7ff',670)+t(35,187,'LLM inference  /  Python  /  Linux',12,'#bac8e3',520,'start',true)+
   `<path d="M35 213H355" stroke="#283e67" stroke-width="1"/><path class="motion flow" d="M35 213H355" stroke="#95bfff" stroke-width="2" fill="none"/><circle cx="39" cy="237" r="3" fill="#52dfc6" class="pulse motion"/>`+t(48,241,'BUILD · EXPERIMENT · CONTRIBUTE',11,'#d0c0ff',650,'start',true);
-  return frame(840,280,'Auditore, lombalo: local AI and open-source engineering, original anime developer artwork',b,`<linearGradient id="heroShade"><stop stop-color="#080c16" stop-opacity=".84"/><stop offset=".8" stop-color="#080c16" stop-opacity=".3"/><stop offset="1" stop-color="#080c16" stop-opacity="0"/></linearGradient>`);
+  return frame(840,280,'Auditore, lombalo: local AI and open-source engineering, original carbon-fiber neural processor artwork',b,`<linearGradient id="heroShade"><stop stop-color="#080c16" stop-opacity=".84"/><stop offset=".8" stop-color="#080c16" stop-opacity=".3"/><stop offset="1" stop-color="#080c16" stop-opacity="0"/></linearGradient>`);
 }
 
 const projectList=[

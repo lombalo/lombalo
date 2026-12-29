@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./assets/city/hero.svg" width="100%" alt="AUDITORE — lombalo. Local AI, open systems. Original anime developer banner." />
+  <img src="./assets/city/hero.svg" width="100%" alt="AUDITORE — lombalo. Local AI, open systems. Original carbon-fiber neural processor banner." />
   <p>
     <a href="https://huggingface.co/lombalo"><img src="https://img.shields.io/badge/Hugging%20Face-lombalo-9577E5?style=for-the-badge&logo=huggingface&logoColor=FFE38D" alt="Hugging Face" /></a>
     <a href="https://t.me/syntaxroot"><img src="https://img.shields.io/badge/Telegram-SyntaxRoot-397DDC?style=for-the-badge&logo=telegram&logoColor=white" alt="SyntaxRoot" /></a>
