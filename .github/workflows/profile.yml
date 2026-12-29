@@ -1,20 +1,21 @@
-name: Refresh profile dashboard
+name: Refresh Neural City
 
 on:
   workflow_dispatch:
   schedule:
     - cron: '17 */8 * * *'
   push:
-    branches: [main]
+    branches: [main, neural-city-preview]
     paths:
-      - 'scripts/refresh.mjs'
+      - 'scripts/**'
+      - 'assets/city/hero-art.jpg'
       - '.github/workflows/profile.yml'
 
 permissions:
   contents: write
 
 concurrency:
-  group: profile-dashboard
+  group: neural-city-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -23,6 +24,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - name: Test SVG generation
+        run: node --test scripts/neural-city.test.mjs
       - name: Fetch public statistics and render SVGs
         run: node scripts/refresh.mjs
         env:
@@ -36,6 +39,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "Profile is already up to date"
           else
-            git commit -m "chore(profile): refresh public dashboard"
+            git commit -m "chore(profile): refresh Neural City"
             git push
           fi

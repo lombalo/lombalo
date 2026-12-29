@@ -235,7 +235,8 @@ return fframe(840,250,body,"Recent publicly visible GitHub activity log, refresh
 }
 
 // Refresh the profile using public GitHub data. No personal access token is required.
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, writeFile, readFile } from "node:fs/promises";
+import { renderCity, renderHero, renderProjects, renderLab } from "./neural-city.mjs";
 const username = process.env.PROFILE_USER || "lombalo";
 const token = process.env.GITHUB_TOKEN;
 const api = "https://api.github.com";
@@ -307,9 +308,11 @@ async function publicCalendar() {
   return days;
 }
 const [repos, user] = await Promise.all([repositories(), get("/users/" + encodeURIComponent(username))]);
-await mkdir("assets/gallery", { recursive: true });
+await mkdir("assets/city", { recursive: true });
 const languages = await collectLanguages(repos);
-await writeFile("assets/engineering-focus.svg", topology());
+await writeFile("assets/city/hero.svg", renderHero((await readFile("assets/city/hero-art.jpg")).toString("base64")));
+await writeFile("assets/city/lab.svg", renderLab(repos, languages));
+for (const [i, svg] of renderProjects(repos).entries()) await writeFile("assets/city/project-" + (i+1) + ".svg", svg);
 let events = [];
 try {
   const result = await get("/users/" + encodeURIComponent(username) + "/events/public?per_page=30");
@@ -318,8 +321,7 @@ try {
   console.warn("Public event feed unavailable; using public repository push dates. " + error.message);
 }
 await writeFile("assets/signal-stream.svg", signal(events, repos, username));
-await writeFile("assets/forge-dashboard.svg", stats(repos, user.followers, languages));
-for (const [i, project] of featured.entries()) await writeFile("assets/gallery/project-" + (i+1) + ".svg", projectCard(project, repos));
+
 let days;
 try { days = await graph(); } catch (error) {
   console.warn(error.message + "; using the public calendar.");
@@ -328,7 +330,7 @@ try { days = await graph(); } catch (error) {
   }
 }
 if (days?.length >= 300) {
-  await writeFile("assets/forge-calendar.svg", activity(days));
+  await writeFile("assets/city/neural-city.svg", renderCity(days, repos, user.followers));
   await writeFile("assets/forge-rhythm.svg", cadence(days));
 } else console.warn("No complete contribution calendar returned; keeping verified activity graphics.");
 console.log("Profile refreshed from public GitHub data.");
