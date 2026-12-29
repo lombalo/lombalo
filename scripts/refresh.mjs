@@ -104,40 +104,16 @@ function txt(x,y,s,size=16,fill=palette.text,weight=400,anchor="start",mono=fals
 
 function shell(w,h,body,title){
 return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img"><title>${esc(title)}</title><defs>
-<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0B1028"/><stop offset=".55" stop-color="#111630"/><stop offset="1" stop-color="#221536"/></linearGradient>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#070B17"/><stop offset=".55" stop-color="#0E162D"/><stop offset="1" stop-color="#1D1031"/></linearGradient>
 <linearGradient id="electric" x2="1" y2="0"><stop stop-color="#5ca7ff"/><stop offset=".55" stop-color="#b9a2ff"/><stop offset="1" stop-color="#f34861"/></linearGradient>
 <linearGradient id="border" x2="1" y2="1"><stop stop-color="#4B6DAD"/><stop offset=".6" stop-color="#3C385A"/><stop offset="1" stop-color="#954460"/></linearGradient>
-<radialGradient id="halo"><stop stop-color="#5875E5" stop-opacity=".44"/><stop offset=".6" stop-color="#6551C0" stop-opacity=".13"/><stop offset="1" stop-color="#6551C0" stop-opacity="0"/></radialGradient>
-<radialGradient id="redHalo"><stop stop-color="#f34861" stop-opacity=".25"/><stop offset="1" stop-color="#f34861" stop-opacity="0"/></radialGradient>
+<radialGradient id="halo"><stop stop-color="#5875E5" stop-opacity=".34"/><stop offset=".6" stop-color="#6551C0" stop-opacity=".13"/><stop offset="1" stop-color="#6551C0" stop-opacity="0"/></radialGradient>
+<radialGradient id="redHalo"><stop stop-color="#f34861" stop-opacity=".17"/><stop offset="1" stop-color="#f34861" stop-opacity="0"/></radialGradient>
 <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#1D2D4D"/><stop offset="1" stop-color="#161735"/></linearGradient>
 <pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse"><path d="M21 0H0V21" fill="none" stroke="#7995d7" opacity=".14" stroke-width=".7"/></pattern>
 <pattern id="carbon" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#12172B"/><rect width="6" height="12" fill="#292a40"/><path d="M0 0H12M0 6H12" stroke="#080D25" stroke-width="1"/></pattern>
-<clipPath id="frame"><rect x="1" y="1" width="${w-2}" height="${h-2}" rx="16"/></clipPath></defs>
-<g clip-path="url(#frame)"><rect width="${w}" height="${h}" fill="url(#bg)"/><rect width="${w}" height="${h}" fill="url(#carbon)" opacity=".10"/><ellipse cx="${w*.76}" cy="${h*.43}" rx="${w*.56}" ry="${h*.80}" fill="url(#halo)"/><ellipse cx="${w}" cy="${h}" rx="${w*.42}" ry="${h*.88}" fill="url(#redHalo)"/>${body}</g><rect x="1" y="1" width="${w-2}" height="${h-2}" rx="16" fill="none" stroke="url(#border)" stroke-width="1.5"/></svg>`;
-}
-
-function hero(){
-let body=`<rect x="0" y="0" width="840" height="42" fill="#090d21" opacity=".92"/><path d="M0 42 H840" stroke="#34446f"/><circle cx="23" cy="21" r="4.3" fill="#f34861"/><circle cx="38" cy="21" r="4.3" fill="#dab67e"/><circle cx="53" cy="21" r="4.3" fill="#22bf87"/>${txt(72,25,"~/lombalo",12,palette.muted,550,"start",true)}${txt(815,25,"DEVELOPER CONSOLE",11,palette.lilac,650,"end",true)}<rect x="23" y="57" width="48" height="3" rx="1.5" fill="#22bf87"/><rect x="71" y="57" width="48" height="3" fill="#f1edff"/><rect x="119" y="57" width="48" height="3" rx="1.5" fill="#f34861"/><rect x="448" y="43" width="392" height="297" fill="url(#grid)" opacity=".65"/>`;
-body+=txt(30,89,"HELLO, WORLD!  I’M",13,palette.blue,750,"start",true);
-body+=txt(26,153,"auditore",76,palette.text,830);
-body+=`<rect x="32" y="170" width="333" height="3" rx="1.5" fill="url(#electric)"><animate attributeName="opacity" values=".65;1;.65" dur="3.5s" repeatCount="indefinite"/></rect>`;
-body+=txt(32,199,"AI Systems  /  Python  /  Linux",19,palette.lilac,650);
-body+=txt(32,222,"Backend · Infrastructure · Performance",13,palette.muted,500);
-body+=`<rect x="30" y="241" width="394" height="73" rx="10" fill="#080d20" stroke="#42547d"/><path d="M30 265H424" stroke="#263350"/>`;
-body+=txt(43,258,"●  zsh",10,palette.green,650,"start",true)+txt(411,258,"~/open-source",10,palette.muted,450,"end",true);
-body+=txt(43,282,"❯",14,palette.green,750,"start",true)+txt(59,282,'build( "local AI", "open source" )',13,palette.text,550,"start",true);
-body+=txt(43,302,"↳",13,palette.blue,600,"start",true)+txt(59,302,"Learn. Build. Optimize. Repeat.",12,palette.cyan,550,"start",true)+`<rect x="301" y="290" width="7" height="14" rx="1" fill="#c4a4ff"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.48;.5;.98;1" dur="1.2s" repeatCount="indefinite"/></rect>`;
-body+=`<g transform="translate(646 178)"><ellipse rx="164" ry="134" fill="url(#halo)"/><ellipse rx="145" ry="100" fill="none" stroke="#6981cf" stroke-dasharray="3 8" opacity=".45"/><ellipse rx="130" ry="78" fill="none" stroke="#a49ce8" stroke-opacity=".22"/><g stroke="#4b6ca5" stroke-width="1.8" fill="none" opacity=".65">`;
-const paths=["M-70 -58L-125 -95H-167","M-99 -27L-155 -27L-179 -51","M-97 37L-143 77H-181","M0 -88V-122H-49","M43 -70L93 -111H146","M99 -34H145L176 -64","M98 17H155L175 37","M73 58L129 100H165","M-31 70L-76 109H-125"];
-for(const d of paths)body+=`<path d="${d}"/>`;
-body+=`</g>`;
-for(let i=0;i<paths.length;i++){body+=`<circle r="${i%3===0?4:3}" fill="${[palette.cyan,palette.lilac,palette.red][i%3]}"><animateMotion path="${paths[i]}" dur="${2.4+i%4*.52}s" begin="${-i*.43}s" repeatCount="indefinite"/></circle>`}
-body+=`<path d="M-92-31L0-85L92-31V21L0 77L-92 21Z" fill="#0B112A" stroke="#7186D0" stroke-width="2"/><path d="M-92-31L0 24V77L-92 21Z" fill="#252D57" stroke="#566DA7"/><path d="M0 24L92-31V21L0 77Z" fill="#32254E" stroke="#73548D"/><path d="M-92-31L0-85L92-31L0 24Z" fill="url(#glass)" stroke="#97B3FE" stroke-width="2"/><path d="M-76-31L0-75L76-31L0 13Z" fill="#0F1835" stroke="#7669C2" stroke-width="1.5"/><path d="M-60-30L0-64L60-30L0 5Z" fill="#1C3058" stroke="url(#electric)" stroke-width="2"/><g stroke="#9fb4f7" stroke-width="2" opacity=".85">`;
-for(let i=0;i<7;i++){const x=-78+i*12.7,y=-15+i*7.5;body+=`<path d="M${x} ${y}v12m${160-i*25.4} ${-i*15}v12"/>`}
-body+=`</g><g transform="translate(0 -28)"><path d="M-17-10L-31 0L-17 10M17-10L31 0L17 10M7-18L-7 18" stroke="#d4c2ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>`;
-body+=`<circle cx="0" cy="-85" r="4.2" fill="#68e1fc"><animate attributeName="opacity" values="1;.25;1" dur="1.8s" repeatCount="indefinite"/></circle><circle cx="-92" cy="-31" r="4" fill="#c4a4ff"/><circle cx="92" cy="-31" r="4" fill="#f34861"/><path d="M-33 42L0 62L34 42" stroke="#9d86d8" stroke-width="2" fill="none"/><g transform="translate(0 105)"><rect x="-76" y="-13" width="152" height="27" rx="13" fill="#10182e" stroke="#4d6599"/><circle cx="-61" r="3" fill="#68e1fc"><animate attributeName="opacity" values=".4;1;.4" dur="2.1s" repeatCount="indefinite"/></circle>${txt(8,4,"SYSTEMS ENGINEERING",9,palette.lilac,730,"middle",true)}</g></g>`;
-body+=`<path d="M0 337 H840" stroke="url(#electric)" stroke-width="3" opacity=".8"/>`;
-return shell(840,340,body,"auditore — animated developer console with a processor, code terminal, and flowing data circuits");
+<pattern id="girih" width="46" height="46" patternUnits="userSpaceOnUse"><path d="M23 1L31 15L45 23L31 31L23 45L15 31L1 23L15 15Z M23 9L37 23L23 37L9 23Z M8 8L38 8L38 38L8 38Z" stroke="#ad9dda" stroke-width=".65" stroke-opacity=".23" fill="none"/></pattern><clipPath id="frame"><rect x="1" y="1" width="${w-2}" height="${h-2}" rx="16"/></clipPath></defs>
+<g clip-path="url(#frame)"><rect width="${w}" height="${h}" fill="url(#bg)"/><rect width="${w}" height="${h}" fill="url(#carbon)" opacity=".10"/><ellipse cx="${w*.76}" cy="${h*.43}" rx="${w*.56}" ry="${h*.80}" fill="url(#halo)"/><ellipse cx="${w}" cy="${h}" rx="${w*.42}" ry="${h*.88}" fill="url(#redHalo)"/><rect x="${w*.62}" y="0" width="${w*.38}" height="${h}" fill="url(#girih)" opacity=".32"/>${body}</g><rect x="1" y="1" width="${w-2}" height="${h-2}" rx="16" fill="none" stroke="url(#border)" stroke-width="1.5"/></svg>`;
 }
 
 function iconSVG(icon,color){
@@ -148,7 +124,7 @@ const shapes={chip:`<rect x="10" y="10" width="28" height="28" rx="5"/><rect x="
 function projectCard(p,repos){
 const r=repos.find(r=>r.name===p.repo);
 const badge=r?`${r.fork?"↗ Fork":"★ "+r.stars}  ·  ${r.language||"Code"}`:p.icon==="code"?`${repos.filter(r=>r.name!=="lombalo").length} public projects`:"ASR / AI";
-let body=`<rect x="1" y="1" width="408" height="160" fill="url(#grid)" opacity=".48"/><rect x="18" y="19" width="59" height="59" rx="13" fill="#10182e" stroke="${p.color}" stroke-opacity=".7"/><g transform="translate(28 29) scale(.8)">${iconSVG(p.icon,p.color)}</g><rect x="18" y="91" width="3" height="38" rx="1.5" fill="${p.color}"/>`;
+let body=`<rect x="1" y="1" width="408" height="160" fill="url(#grid)" opacity=".48"/><defs><radialGradient id="cardTone"><stop stop-color="${p.color}" stop-opacity=".17"/><stop offset="1" stop-color="${p.color}" stop-opacity="0"/></radialGradient></defs><ellipse cx="355" cy="51" rx="150" ry="97" fill="url(#cardTone)"/><path d="M344 1V12L366 34H408M327 1V12L348 34V51L372 75H408" stroke="${p.color}" stroke-opacity=".23" fill="none" stroke-width="1.1"/><rect x="18" y="19" width="59" height="59" rx="13" fill="#10182e" stroke="${p.color}" stroke-opacity=".7"/><g transform="translate(28 29) scale(.8)">${iconSVG(p.icon,p.color)}</g><rect x="18" y="91" width="3" height="38" rx="1.5" fill="${p.color}"/>`;
 body+=txt(91,35,p.title,19,palette.text,750)+txt(91,58,p.sub,12,p.color,620);
 body+=txt(29,105,p.desc[0],13,palette.muted,500)+txt(29,123,p.desc[1],13,palette.muted,500);
 body+=`<path d="M18 137H392" stroke="#344361" opacity=".8"/>`+txt(19,153,p.tag,9,p.color,700,"start",true)+txt(391,153,badge,10,palette.text,550,"end",true);
@@ -211,6 +187,53 @@ body+=txt(815,225,"Each bar = 7 days",10,palette.muted,500,"end");
 return shell(840,240,body,"Current and longest contribution streaks, active days, and recent weekly contributions");
 }
 
+function escF(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]));}
+
+function ftext(x,y,s,size=14,color=palette.text,weight=500,anchor="start",mono=false){return `<text x="${x}" y="${y}" fill="${color}" font-family="${mono?'ui-monospace, SFMono-Regular, Consolas, monospace':'system-ui, -apple-system, Segoe UI, sans-serif'}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}">${escF(s)}</text>`}
+
+function fframe(w,h,body,title){return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img"><title>${escF(title)}</title><defs><linearGradient id="dark" x2="1" y2="1"><stop stop-color="#070B17"/><stop offset=".5" stop-color="#0E162D"/><stop offset="1" stop-color="#1D1031"/></linearGradient><linearGradient id="neon"><stop stop-color="#4799FC"/><stop offset=".55" stop-color="#C9ABFD"/><stop offset="1" stop-color="#EC3265"/></linearGradient><radialGradient id="glow"><stop stop-color="#8D63DC" stop-opacity=".33"/><stop offset="1" stop-color="#8D63DC" stop-opacity="0"/></radialGradient><pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#6984d0" stroke-opacity=".14" stroke-width=".8"/></pattern><pattern id="girih" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M22 1L30 14L43 22L30 30L22 43L14 30L1 22L14 14Z M22 8L36 22L22 36L8 22Z M7 7L37 7L37 37L7 37Z" stroke="#A491CD" stroke-width=".65" stroke-opacity=".18" fill="none"/></pattern><clipPath id="frame"><rect x="1" y="1" width="${w-2}" height="${h-2}" rx="14"/></clipPath></defs><g clip-path="url(#frame)"><rect width="${w}" height="${h}" fill="url(#dark)"/><rect width="${w}" height="${h}" fill="url(#grid)" opacity=".8"/><rect x="${w*.62}" width="${w*.38}" height="${h}" fill="url(#girih)" opacity=".34"/><ellipse cx="${w*.8}" cy="${h*.5}" rx="${w*.5}" ry="${h}" fill="url(#glow)"/>${body}</g><rect x="1" y="1" width="${w-2}" height="${h-2}" rx="14" fill="none" stroke="#596291" stroke-width="1.4"/></svg>`;}
+
+function topology(){
+let body=ftext(22,28,"ENGINEERING  /  FOCUS MAP",12,palette.lilac,750,"start",true)+`<path d="M22 39H818" stroke="#40466C"/>`;
+const cx=158,cy=137;
+body+=`<ellipse cx="${cx}" cy="${cy}" rx="111" ry="94" fill="url(#glow)"/><g transform="translate(${cx} ${cy})"><circle r="71" fill="#0B1226" stroke="#34446d"/><circle r="62" fill="none" stroke="#756FBA" stroke-dasharray="2 5" stroke-width="2"/><circle r="53" fill="none" stroke="url(#neon)" stroke-width="2"/>`;
+let star="";for(let i=0;i<16;i++){const a=i*Math.PI/8-Math.PI/2,r=i%2===0?42:19;star+=(i?"L":"M")+(r*Math.cos(a)).toFixed(2)+" "+(r*Math.sin(a)).toFixed(2)}
+body+=`<path d="${star}Z" stroke="#C9ABFD" fill="#151B3E" stroke-width="1.8"/><rect x="-24" y="-24" width="48" height="48" rx="8" transform="rotate(45)" fill="#131F3C" stroke="#76A6FB"/><circle r="13" fill="#142744" stroke="#65A7FF" stroke-width="2"/><path d="M-5-7L-12 0L-5 7M5-7L12 0L5 7M3-10L-3 10" fill="none" stroke="#e4d7ff" stroke-width="1.6" stroke-linecap="round"/><circle cx="0" cy="-62" r="4" fill="#68e1fc"><animateTransform attributeName="transform" type="rotate" values="0;360" dur="9s" repeatCount="indefinite"/></circle><circle cx="0" cy="-62" r="2.8" fill="#f34861"><animateTransform attributeName="transform" type="rotate" values="180;540" dur="9s" repeatCount="indefinite"/></circle></g>`;
+body+=ftext(cx,224,"LOMBALO / CORE",10,palette.lilac,700,"middle",true);
+const rows=[["AI & LLM SYSTEMS","Local inference · LoRA · Quantization · Persian ASR",palette.lilac],["BACKEND & AUTOMATION","Python utilities · MCP agents · Developer tooling",palette.cyan],["LINUX & PERFORMANCE","Networking · Infrastructure · CUDA & open-source",palette.red]];
+rows.forEach(([title,sub,col],i)=>{
+const y=53+i*61,mid=y+25, path=`M${cx+75} ${cy} H273 Q294 ${cy} 294 ${mid} H331`;
+body+=`<path d="${path}" fill="none" stroke="${col}" stroke-width="1.7" opacity=".53"/><circle r="3.3" fill="${col}"><animateMotion path="${path}" dur="${2.5+i*.45}s" begin="${-i*.7}s" repeatCount="indefinite"/></circle><path d="M330 ${y}H797L817 ${y+19}V${y+49}H330Z" fill="#10182d" fill-opacity=".92" stroke="${col}" stroke-opacity=".6"/><path d="M331 ${y}V${y+49}" stroke="${col}" stroke-width="3"/><circle cx="351" cy="${y+15}" r="3" fill="${col}"/>`;
+body+=ftext(363,y+20,title,11,col,750,"start",true)+ftext(350,y+38,sub,13,palette.text,500);
+});
+return fframe(840,248,body,"Animated engineering focus map: AI and LLM systems; backend and automation; Linux and performance");
+}
+
+function signalRows(events,repos,user){
+const accepted={PushEvent:["PUSH",palette.cyan],PullRequestEvent:["PULL REQUEST",palette.lilac],IssuesEvent:["ISSUE",palette.red],IssueCommentEvent:["DISCUSSION",palette.blue],CreateEvent:["CREATE",palette.green],PullRequestReviewEvent:["REVIEW",palette.lilac],ReleaseEvent:["RELEASE",palette.green]};
+const clean=s=>String(s||"").replace(/\s+/g," ").slice(0,43);
+const valid=(events||[]).filter(e=>e.public!==false&&accepted[e.type]&&e.repo?.name&&e.repo.name.toLowerCase()!==`${user}/${user}`.toLowerCase()&&e.created_at&&Number.isFinite(Date.parse(e.created_at))).slice(0,5).map(e=>{let [status,color]=accepted[e.type];if(e.type==="PullRequestEvent"&&e.payload?.action==="closed"&&e.payload?.pull_request?.merged)status="PR MERGED";else if(e.type==="PullRequestEvent"&&e.payload?.action==="opened")status="PR OPENED";else if(e.type==="IssuesEvent"&&e.payload?.action==="opened")status="ISSUE OPENED";return {status,color,name:clean(e.repo.name),date:e.created_at}});
+if(valid.length)return {mode:"PUBLIC GITHUB EVENTS",rows:valid};
+const fallback=repos.filter(r=>r.name.toLowerCase()!==user.toLowerCase()&&r.pushedAt&&Number.isFinite(Date.parse(r.pushedAt))).sort((a,b)=>Date.parse(b.pushedAt)-Date.parse(a.pushedAt)).slice(0,5).map(r=>({status:"REPO PUSH",color:palette.cyan,name:clean(`${user}/${r.name}`),date:r.pushedAt}));
+return {mode:"RECENT PUBLIC REPOSITORY PUSHES",rows:fallback};
+}
+
+function signal(events,repos,user){
+const {mode,rows}=signalRows(events,repos,user);
+let body=`<rect width="840" height="39" fill="#090D1D" opacity=".9"/><circle cx="21" cy="19.5" r="4" fill="#f34861"/><circle cx="35" cy="19.5" r="4" fill="#d9b786"/><circle cx="49" cy="19.5" r="4" fill="#22bf87"/><path d="M0 39H840" stroke="#47517C"/>`;
+body+=ftext(66,24,"neural-forge / signal stream",13,palette.lilac,700,"start",true)+ftext(817,24,"PUBLIC ACTIVITY / UTC",10,palette.muted,550,"end",true);
+body+=ftext(24,58,mode,10,palette.cyan,650,"start",true)+ftext(817,58,"AUTO-REFRESHED",10,palette.muted,550,"end",true);
+body+=`<path d="M31 78V199" stroke="#6179AC" stroke-width="1.5" stroke-dasharray="2 5"/>`;
+rows.forEach((r,i)=>{
+const y=83+i*26,stamp=new Date(r.date).toISOString().slice(0,16).replace("T"," ");
+body+=`<rect x="41" y="${y-15}" width="777" height="23" rx="5" fill="#111a30" opacity="${i%2===0?.85:.58}"/><circle cx="31" cy="${y-4}" r="4" fill="${r.color}">${i===0?`<animate attributeName="opacity" values="1;.3;1" dur="2.3s" repeatCount="indefinite"/>`:""}</circle>`;
+body+=ftext(51,y,stamp,11,palette.muted,550,"start",true)+ftext(203,y,r.status,11,r.color,750,"start",true)+ftext(347,y,r.name,13,palette.text,600,"start",true);
+});
+if(rows.length===0)body+=ftext(51,99,"No recent public activity was returned.",13,palette.muted,500);
+body+=`<path d="M23 215H817" stroke="#35436A"/>`+ftext(24,235,"❯",13,palette.green,750,"start",true)+ftext(41,235,"activity stream from GitHub",11,palette.muted,580,"start",true)+`<rect x="232" y="224" width="6.5" height="13" rx="1" fill="#C4A4FF"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.48;.5;.98;1" dur="1.35s" repeatCount="indefinite"/></rect>`;
+return fframe(840,250,body,"Recent publicly visible GitHub activity log, refreshed by GitHub Actions");
+}
+
 // Refresh the profile using public GitHub data. No personal access token is required.
 import { mkdir, writeFile } from "node:fs/promises";
 const username = process.env.PROFILE_USER || "lombalo";
@@ -228,7 +251,7 @@ async function repositories() {
   while (true) {
     const batch = await get("/users/" + encodeURIComponent(username) + "/repos?type=owner&per_page=100&page=" + page);
     repos.push(...batch.filter(r => !r.private).map(r => ({
-      name: r.name, stars: r.stargazers_count, forks: r.forks_count, fork: r.fork, language: r.language
+      name: r.name, stars: r.stargazers_count, forks: r.forks_count, fork: r.fork, language: r.language, pushedAt: r.pushed_at
     })));
     if (batch.length < 100) return repos;
     page++;
@@ -284,11 +307,19 @@ async function publicCalendar() {
   return days;
 }
 const [repos, user] = await Promise.all([repositories(), get("/users/" + encodeURIComponent(username))]);
-await mkdir("assets/projects", { recursive: true });
+await mkdir("assets/gallery", { recursive: true });
 const languages = await collectLanguages(repos);
-await writeFile("assets/developer-console.svg", hero());
-await writeFile("assets/dashboard-v2.svg", stats(repos, user.followers, languages));
-for (const [i, project] of featured.entries()) await writeFile("assets/projects/card-" + (i+1) + ".svg", projectCard(project, repos));
+await writeFile("assets/engineering-focus.svg", topology());
+let events = [];
+try {
+  const result = await get("/users/" + encodeURIComponent(username) + "/events/public?per_page=30");
+  if (Array.isArray(result)) events = result;
+} catch (error) {
+  console.warn("Public event feed unavailable; using public repository push dates. " + error.message);
+}
+await writeFile("assets/signal-stream.svg", signal(events, repos, username));
+await writeFile("assets/forge-dashboard.svg", stats(repos, user.followers, languages));
+for (const [i, project] of featured.entries()) await writeFile("assets/gallery/project-" + (i+1) + ".svg", projectCard(project, repos));
 let days;
 try { days = await graph(); } catch (error) {
   console.warn(error.message + "; using the public calendar.");
@@ -297,7 +328,7 @@ try { days = await graph(); } catch (error) {
   }
 }
 if (days?.length >= 300) {
-  await writeFile("assets/contributions-v2.svg", activity(days));
-  await writeFile("assets/coding-rhythm.svg", cadence(days));
+  await writeFile("assets/forge-calendar.svg", activity(days));
+  await writeFile("assets/forge-rhythm.svg", cadence(days));
 } else console.warn("No complete contribution calendar returned; keeping verified activity graphics.");
 console.log("Profile refreshed from public GitHub data.");
