@@ -1,0 +1,41 @@
+name: Refresh profile dashboard
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */8 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/refresh.mjs'
+      - '.github/workflows/profile.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-dashboard
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch public statistics and render SVGs
+        run: node scripts/refresh.mjs
+        env:
+          PROFILE_USER: lombalo
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Commit only when data changes
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/
+          if git diff --cached --quiet; then
+            echo "Profile is already up to date"
+          else
+            git commit -m "chore(profile): refresh public dashboard"
+            git push
+          fi
