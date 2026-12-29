@@ -21,3 +21,11 @@ test('escaping dynamic language names and fallback labels',()=>{
  const svg=renderLab([{name:'x',fork:false,language:'<bad>'}],null);
  assert.match(svg,/&lt;bad&gt;/);assert.match(svg,/Primary language by original public project count/);
 });
+test('expanded gallery keeps eight distinct project cards',()=>{
+  const svg=renderProjects(repos);
+  assert.equal(svg.length,8);
+  assert.match(svg[4],/film2media-cli/);
+  assert.match(svg[5],/Barghak/);
+  assert.match(svg[6],/Steam Fastest Region/);
+  assert.match(svg[7],/Explore all projects/);
+});

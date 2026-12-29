@@ -92,8 +92,12 @@ export function renderHero(imageBase64){
 const projectList=[
   {repo:'Strata-HotRod',title:'Strata-HotRod',label:'OPEN-SOURCE CONTRIBUTOR',sub:'Local LLM inference',desc:['Model compatibility, CUDA setup','and developer tooling.'],color:lilac,visual:'chip'},
   {repo:'Strata-HotRod-Docs',title:'HotRod Docs',label:'COMMUNITY DOCUMENTATION',sub:'Guides for local AI',desc:['Model selection, hardware','and practical onboarding.'],color:blue,visual:'docs'},
-  {repo:'',title:'Persian Lombalo',label:'HUGGING FACE  /  ASR',sub:'Persian speech recognition',desc:['Open-source language model','for Persian audio.'],color:teal,visual:'voice'},
+  {repo:'',title:'Persian Lombalo',label:'HUGGING FACE  /  ASR',sub:'Persian speech recognition',desc:['Open-source speech model','for Persian audio.'],color:teal,visual:'voice'},
   {repo:'K521-Nexus-RGB',title:'K521 Nexus RGB',label:'HARDWARE ENGINEERING',sub:'Independent RGB control',desc:['Python tools for the','Redragon K521 keyboard.'],color:red,visual:'keys'},
+  {repo:'film2media-cli',title:'film2media-cli',label:'PYTHON / CLI',sub:'Terminal media client',desc:['Search, download and stream','directly from the terminal.'],color:'#68e1fc',visual:'terminal'},
+  {repo:'Barghak',title:'Barghak',label:'PYTHON / SYSTEMS',sub:'Power outage watchdog',desc:['Monitors planned outages','and safely shuts down Windows.'],color:teal,visual:'bolt'},
+  {repo:'steam-fastest-region',title:'Steam Fastest Region',label:'PYTHON / NETWORK',sub:'Network benchmark',desc:['Measure which Steam region','is genuinely fastest for you.'],color:blue,visual:'network'},
+  {repo:'',title:'Explore all projects',label:'OPEN SOURCE',sub:'GitHub repositories',desc:['More tools, experiments','and open-source development.'],color:lilac,visual:'code'},
 ];
 function projectArt(type,color){
   let a=`<g transform="translate(296 80)" stroke="${color}" stroke-width="1" fill="none"><circle r="73" stroke-opacity=".13"/><circle r="52" stroke-opacity=".26" stroke-dasharray="3 5"/><path d="M-65 0H65M0-65V65" stroke-opacity=".14"/>`;
@@ -106,6 +110,14 @@ function projectArt(type,color){
   } else if(type==='voice'){
     for(let i=0;i<19;i++){const h=5+Math.abs(Math.sin(i*1.4)*Math.cos(i*.39))*47;a+=`<path d="M${-54+i*6} ${-h/2} V${h/2}" stroke-width="2.7" stroke-linecap="round" opacity="${.55+(i%4)*.12}"/>`;}
     a+=`<circle r="56" stroke-dasharray="3 8" class="motion flow"/>`;
+  } else if(type==='terminal'){
+    a+=`<rect x="-47" y="-35" width="94" height="70" rx="8" fill="#101d36" stroke-width="1.6"/><path d="M-47-21H47" stroke-opacity=".8"/><circle cx="-36" cy="-28" r="2" fill="${red}" stroke="none"/><circle cx="-28" cy="-28" r="2" fill="${lilac}" stroke="none"/><circle cx="-20" cy="-28" r="2" fill="${teal}" stroke="none"/><path d="M-28-7l13 11-13 11M-6 15H20" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"/><rect x="25" y="5" width="4" height="11" fill="${color}" stroke="none" class="pulse motion"/>`;
+  } else if(type==='bolt'){
+    a+=`<path d="M8-51L-30 6h25l-5 45L33-11H6Z" fill="${color}" fill-opacity=".12" stroke-width="2.2" stroke-linejoin="round"/><circle r="38" stroke-opacity=".4" stroke-dasharray="3 7" class="motion flow"/><path d="M-60-6H-44M44 6H60" stroke-width="1.5"/>`;
+  } else if(type==='network'){
+    a+=`<path d="M0-41L-48 24 48 24ZM0-41V4M-48 24L0 4 48 24" fill="${color}" fill-opacity=".06" stroke-width="1.6"/><circle cx="0" cy="-41" r="7" fill="#121e37" stroke-width="2"/><circle cx="-48" cy="24" r="7" fill="#121e37" stroke-width="2"/><circle cx="48" cy="24" r="7" fill="#121e37" stroke-width="2"/><circle cy="4" r="9" fill="${color}" fill-opacity=".6" stroke-width="2"/><circle class="motion" r="3" fill="${lilac}" stroke="none"><animateMotion path="M0 -41L-48 24 48 24 0 -41" dur="5s" repeatCount="indefinite"/></circle>`;
+  } else if(type==='code'){
+    a+=`<path d="M-17-24L-44 0l27 24M17-24L44 0 17 24M10-36L-10 36" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle r="57" stroke-opacity=".5" stroke-dasharray="8 12" class="motion flow"/>`;
   } else {
     a+=`<g transform="translate(-51 -26)"><rect width="102" height="52" rx="6" fill="#0c1528" stroke-width="1.5"/>`;
     for(let row=0;row<4;row++)for(let col=0;col<9;col++)a+=`<rect x="${5+col*10.4}" y="${5+row*10.4}" width="8" height="7.5" rx="1" fill="${col<3?blue:col<6?lilac:red}" fill-opacity=".39" stroke-opacity=".65"/>`;
@@ -117,9 +129,9 @@ function projectArt(type,color){
 export function renderProjects(repos){
   return projectList.map(p=>{
     const r=repos.find(r=>r.name===p.repo);
-    const meta=r?(r.fork?'FORK · CONTRIBUTIONS':`★ ${r.stars}  ·  ${r.language||'Code'}`):'PERSIAN  /  SPEECH';
+    const meta=r?(r.fork?'FORK · CONTRIBUTIONS':`★ ${r.stars}  ·  ${r.language||'Code'}`):p.visual==='code'?`${repos.filter(r=>r.name!=='lombalo').length} PUBLIC PROJECTS`:'PERSIAN  /  SPEECH';
     let body=`<rect x="247" width="163" height="180" fill="${p.color}" opacity=".045"/>`+projectArt(p.visual,p.color)+`<path d="M19 141H391" stroke="#34446a"/><path d="M19 141H87" stroke="${p.color}" stroke-width="1.3"/>`;
-    body+=t(19,25,p.label,9,p.color,730,'start',true)+t(19,61,p.title,23,text,790)+t(19,83,p.sub,12,p.color,650)+t(19,108,p.desc[0],12,muted,520)+t(19,124,p.desc[1],12,muted,520)+t(19,161,meta,11,muted,620,'start',true)+t(391,162,'VIEW ↗',11,p.color,750,'end',true);
+    body+=t(19,25,p.label,9,p.color,730,'start',true)+t(19,61,p.title,p.title.length>18?19:23,text,790)+t(19,83,p.sub,12,p.color,650)+t(19,108,p.desc[0],12,muted,520)+t(19,124,p.desc[1],12,muted,520)+t(19,161,meta,11,muted,620,'start',true)+t(391,162,'VIEW ↗',11,p.color,750,'end',true);
     return frame(410,178,p.title+' — '+p.sub,body);
   });
 }
